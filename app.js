@@ -1,7 +1,7 @@
 // Data Models (Upgraded Pricing & Added Open Custom Service Input)
 const projectTypes = [
   { id: 'school-portal', name: 'School Portal System', price: 250000, desc: 'Complete student management, result verification engines & Paystack setup' },
-  { id: 'cbt-engine', name: 'WAEC/NECO CBT Practice Engine', price: 180000, desc: 'Interactive practice exams with automatic grading and timer systems' },
+  { id: 'cbt-engine', name: 'School computer based application', price: 180000, desc: 'transition from paper based exam to a fully automated cbt exams' },
   { id: 'corporate-web', name: 'Corporate Web App / Business Website', price: 150000, desc: 'Multi-page responsive business showcase & service booking platform' },
   { id: 'custom-pwa', name: 'Progressive Web App (PWA)', price: 200000, desc: 'Installable high-performance mobile & desktop app experience' },
   { id: 'other-custom', name: 'Other Custom Service / Specific Request', price: 0, desc: 'Tailor-made software, API integrations, or specialized digital solutions' }
