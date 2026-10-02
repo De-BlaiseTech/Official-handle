@@ -20,15 +20,27 @@ html, body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #f8fafc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
 
@@ -60,4 +72,38 @@ details > summary::-webkit-details-marker {
 details[open] {
   border-color: rgba(59, 130, 246, 0.5);
   box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.1);
+}
+
+
+/* Light theme polish: the public brand site opens clean and white by default. */
+html:not(.dark) body {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+html.dark body {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Keep theme changes smooth without affecting layout or functionality. */
+body,
+header,
+section,
+article,
+nav,
+button,
+a,
+div {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
 }

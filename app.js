@@ -86,18 +86,36 @@ function initThemeToggle() {
 
   if (!themeToggleBtn) return;
 
-  if (document.documentElement.classList.contains('dark')) {
-    if (sunIcon) sunIcon.classList.remove('hidden');
-    if (moonIcon) moonIcon.classList.add('hidden');
-  } else {
-    if (moonIcon) moonIcon.classList.remove('hidden');
-    if (sunIcon) sunIcon.classList.add('hidden');
-  }
+  // The brand site opens in light mode by default. If a visitor has already
+  // selected a theme, keep that preference for future visits.
+  const savedTheme = localStorage.getItem('de-blaise-theme');
+  const isDark = savedTheme === 'dark';
+
+  document.documentElement.classList.toggle('dark', isDark);
+
+  const syncThemeUI = () => {
+    const darkMode = document.documentElement.classList.contains('dark');
+
+    if (sunIcon) sunIcon.classList.toggle('hidden', !darkMode);
+    if (moonIcon) moonIcon.classList.toggle('hidden', darkMode);
+
+    themeToggleBtn.setAttribute(
+      'aria-label',
+      darkMode ? 'Switch to light mode' : 'Switch to dark mode'
+    );
+    themeToggleBtn.setAttribute('title', darkMode ? 'Switch to light mode' : 'Switch to dark mode');
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', darkMode ? '#0f172a' : '#ffffff');
+  };
+
+  syncThemeUI();
 
   themeToggleBtn.addEventListener('click', () => {
-    document.documentElement.classList.toggle('dark');
-    if (sunIcon) sunIcon.classList.toggle('hidden');
-    if (moonIcon) moonIcon.classList.toggle('hidden');
+    const willUseDark = !document.documentElement.classList.contains('dark');
+    document.documentElement.classList.toggle('dark', willUseDark);
+    localStorage.setItem('de-blaise-theme', willUseDark ? 'dark' : 'light');
+    syncThemeUI();
   });
 }
 
